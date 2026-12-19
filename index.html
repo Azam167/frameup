@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameUp — AI Видео 9:16</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0b12;
+      color: #fff;
+      padding: 20px;
+    }
+    .card {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #151522;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { color: #b4b4c7; font-size: 14px; line-height: 1.5; }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: #0b0b12;
+      color: #fff;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7c3aed, #d946ef);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>FrameUp</h1>
+    <p>Web App подключён. Опишите идею ролика 9:16 или перейдите к оплате (TJS) в боте.</p>
+    <textarea id="prompt" placeholder="Например: Кот в Душанбе запускает свой бренд..."></textarea>
+    <button onclick="sendToBot()">Отправить в бот</button>
+  </div>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    function sendToBot() {
+      const text = document.getElementById('prompt').value.trim();
+      if (!text) return alert('Введите идею ролика');
+      const payload = JSON.stringify({ action: 'generate', prompt: text });
+      if (tg && tg.sendData) {
+        tg.sendData(payload);
+      } else {
+        alert('Откройте это окно внутри Telegram-бота FrameUp');
+      }
+    }
+  </script>
+</body>
+</html>
